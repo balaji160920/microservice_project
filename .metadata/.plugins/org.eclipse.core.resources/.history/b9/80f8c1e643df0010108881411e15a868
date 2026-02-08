@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: CLOUD-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+        - id: DEPARTMENT-SERVICE
+          uri: lb://DEPARTMENT-SERVICE
+          predicates:
+            - Path=/departments/**
+          filters:
+            - StripPrefix=1

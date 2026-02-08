@@ -1,0 +1,5 @@
+package cloud_gateway.controller;
+
+public class FallbackController {
+
+}

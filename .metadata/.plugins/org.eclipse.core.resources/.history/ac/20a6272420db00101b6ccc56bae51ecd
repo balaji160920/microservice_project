@@ -1,0 +1,41 @@
+package com.example.demo.configuration;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfiguration {
+
+	
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+		
+		
+		//1.CSRF DISABLE
+		// SAME SITE STRICT
+		//SESSION- STATELESS
+		//2.FUNTIONAL INTERFACE AND LAMBDA EXPRESSION
+		
+		
+		//this line is for disable the csrf token
+	   http.csrf(customizer->customizer.disable())
+	       .authorizeHttpRequests(request-> request.anyRequest().authenticated())
+	   //this line is for enable the form in browser
+	       .formLogin(Customizer.withDefaults())
+	   //this below line is for enable the request using postman
+	       .httpBasic(Customizer.withDefaults())
+	   
+	   //stateless -means this line will give different different session id for request
+	       .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+	   
+		
+		return http.build();
+		
+	}
+}

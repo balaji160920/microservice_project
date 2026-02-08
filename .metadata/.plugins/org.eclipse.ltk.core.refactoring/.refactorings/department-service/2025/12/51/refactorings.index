@@ -1,0 +1,10 @@
+1766000563192	Copy compilation unit
+1766000598126	Rename package 'controller'
+1766000620385	Delete element
+1766000649098	Rename package 'repository'
+1766000674816	Rename package 'service'
+1766050213337	Rename package 'com.example.mircoservice.department_service'
+1766050259563	Rename package 'com.example.mircoservice.department_service.controller'
+1766050294023	Rename package 'com.example.mircoservice.department_service.service'
+1766050323388	Rename package 'com.example.mircoservice.department_service.repository'
+1766050357068	Rename package 'com.example.mircoservice.department_service.entity'

@@ -1,0 +1,5 @@
+spring.application.name=SpringSecurity
+
+#default username and password
+spring.security.user.name=Balaji
+spring.security.user.password=1234
